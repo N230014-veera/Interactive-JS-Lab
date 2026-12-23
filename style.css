@@ -12,14 +12,24 @@ header {
     text-align: center;
 }
 
+header p {
+    margin: 4px 0 10px 0;
+    font-size: 14px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin: 0 8px;
+    margin: 0 6px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 main {
-    max-width: 900px;
+    max-width: 920px;
     margin: 20px auto;
     padding: 0 15px;
 }
@@ -27,7 +37,7 @@ main {
 section {
     background: white;
     padding: 15px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     border: 1px solid #ddd;
     border-radius: 5px;
 }
@@ -46,9 +56,9 @@ button:hover {
     background-color: #34495e;
 }
 
-input {
+input, select {
     padding: 6px;
-    margin: 5px 0;
+    margin: 5px 4px 5px 0;
     border: 1px solid #ccc;
     border-radius: 3px;
 }
@@ -58,6 +68,16 @@ input {
     padding: 8px;
     border-left: 3px solid #2c3e50;
     min-height: 18px;
+    font-size: 14px;
+}
+
+.highlight {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.controls {
+    margin-bottom: 12px;
 }
 
 .menu-grid {
@@ -69,10 +89,16 @@ input {
 
 .card {
     border: 1px solid #ccc;
-    padding: 10px;
-    width: 150px;
+    padding: 12px;
+    width: 155px;
     text-align: center;
     background: #fafafa;
+    border-radius: 4px;
+}
+
+.card:hover {
+    border-color: #2c3e50;
+    background: #f0f4f8;
 }
 
 table {
@@ -87,8 +113,20 @@ th, td {
     text-align: center;
 }
 
+th {
+    background-color: #eef2f5;
+}
+
 .bill-box {
     margin-top: 15px;
-    padding: 10px;
+    padding: 12px;
     background: #eef2f5;
+    border: 1px solid #ccc;
+}
+
+#topBtn {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    display: none;
 }
