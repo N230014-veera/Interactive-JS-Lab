@@ -3,97 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RGUKT Campus Canteen – Food Menu & Cart</title>
+    <title>Campus Canteen</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-
-    <header>
-        <h1>RGUKT Campus Canteen</h1>
-        <p id="customerBanner">Order fresh food from the menu below</p>
+    <header class="topbar">
+        <div>
+            <p class="small-heading">CAMPUS FOOD COURT</p>
+            <h1>Campus Canteen</h1>
+            <p class="subtitle">Fresh food. Simple ordering.</p>
+        </div>
+        <div class="cart-badge">Cart items: <span id="cartCount">0</span></div>
     </header>
 
-    <main>
-        <section class="menu-section">
-            <h2>Food Menu</h2>
-
-            <div class="controls">
-                <input type="text" id="searchBox" placeholder="Search food items...">
-                <select id="categoryFilter">
-                    <option value="all">All Categories</option>
-                    <option value="rice">Rice</option>
-                    <option value="breakfast">Breakfast</option>
-                    <option value="snacks">Snacks</option>
-                    <option value="drinks">Drinks</option>
-                </select>
-                <button id="autoAddBtn">Auto Add Veg Fried Rice</button>
+    <main class="container">
+        <section class="intro">
+            <div>
+                <h2>Today's menu</h2>
+                <p>Choose your favourite food and add it to your cart.</p>
             </div>
+            <input type="search" id="searchInput" placeholder="Search food..." aria-label="Search food">
+        </section>
 
-            <div class="menu-grid" id="foodMenu">
-                <div class="card" data-name="veg fried rice" data-category="rice">
-                    <h3>Veg Fried Rice</h3>
-                    <p>Category: Rice</p>
-                    <p class="price">₹80</p>
-                    <button class="add-cart-btn" data-item="Veg Fried Rice" data-price="80">Add to Cart</button>
-                </div>
-
-                <div class="card" data-name="chicken biryani" data-category="rice">
-                    <h3>Chicken Biryani</h3>
-                    <p>Category: Rice</p>
-                    <p class="price">₹150</p>
-                    <button class="add-cart-btn" data-item="Chicken Biryani" data-price="150">Add to Cart</button>
-                </div>
-
-                <div class="card" data-name="masala dosa" data-category="breakfast">
-                    <h3>Masala Dosa</h3>
-                    <p>Category: Breakfast</p>
-                    <p class="price">₹60</p>
-                    <button class="add-cart-btn" data-item="Masala Dosa" data-price="60">Add to Cart</button>
-                </div>
-
-                <div class="card" data-name="sandwich" data-category="snacks">
-                    <h3>Sandwich</h3>
-                    <p>Category: Snacks</p>
-                    <p class="price">₹50</p>
-                    <button class="add-cart-btn" data-item="Sandwich" data-price="50">Add to Cart</button>
-                </div>
-
-                <div class="card" data-name="fresh juice" data-category="drinks">
-                    <h3>Fresh Juice</h3>
-                    <p>Category: Drinks</p>
-                    <p class="price">₹40</p>
-                    <button class="add-cart-btn" data-item="Fresh Juice" data-price="40">Add to Cart</button>
-                </div>
-            </div>
+        <section id="foodMenu" class="food-grid">
+            <!-- Food cards are created using JavaScript -->
         </section>
 
         <section class="cart-section">
-            <h2>Shopping Cart (<span id="totalQty">0</span> items)</h2>
-            <p id="cartNotification" class="status-msg">Your cart is empty.</p>
+            <div class="section-title">
+                <div>
+                    <p class="small-heading">YOUR ORDER</p>
+                    <h2>Shopping cart</h2>
+                </div>
+                <button id="clearCartBtn" class="light-button" type="button">Clear cart</button>
+            </div>
 
-            <table id="cart">
-                <thead>
-                    <tr>
-                        <th>Item Name</th>
-                        <th>Price</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="cartBody"></tbody>
-            </table>
+            <div id="cartItems" class="cart-items">
+                <p class="empty-message">Your cart is empty. Add something tasty!</p>
+            </div>
 
-            <div class="bill-box">
-                <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
-                <p>GST (5%): ₹<span id="gst">0.00</span></p>
-                <p>Discount (10%): -₹<span id="discount">0.00</span></p>
-                <h3>Final Bill: ₹<span id="finalTotal">0.00</span></h3>
-                <button id="placeOrderBtn">Place Order</button>
+            <div class="bill">
+                <h3>Bill summary</h3>
+                <div class="bill-row"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+                <div class="bill-row"><span>Discount</span><strong id="discount">- ₹0.00</strong></div>
+                <div class="bill-row"><span>GST (5%)</span><strong id="gst">₹0.00</strong></div>
+                <div class="bill-row total-row"><span>Total amount</span><strong id="grandTotal">₹0.00</strong></div>
+                <p class="discount-note">A 10% discount is applied when your subtotal is ₹300 or more.</p>
+                <button id="placeOrderBtn" class="order-button" type="button">Place order</button>
+                <button id="autoAddBtn" class="light-button auto-button" type="button">Try auto add (Masala Dosa)</button>
+                <p id="statusMessage" class="status-message" aria-live="polite"></p>
             </div>
         </section>
     </main>
 
+    <footer>Campus Canteen · JavaScript Mini Application</footer>
 </body>
 </html>
