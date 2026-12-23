@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RGUKT Campus Canteen</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header id="home">
+        <h1>RGUKT Campus Canteen</h1>
+        <nav>
+            <a href="#home">Home</a> |
+            <a href="#variables">Variables & Scope</a> |
+            <a href="#functions">Functions</a> |
+            <a href="#events">Events</a> |
+            <a href="#triggers">Event Triggers</a> |
+            <a href="#popups">Popup Boxes</a> |
+            <a href="#menu">Food Menu & Cart</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="variables">
+            <h2>1. JavaScript Variables & Scope</h2>
+            <p>Demonstrates <code>var</code>, <code>let</code>, <code>const</code> and Global, Function, Block, and Lexical scope.</p>
+            <button onclick="exploreVariableScope()">Explore Variable Scope</button>
+            <p id="varOutput" class="output"></p>
+        </section>
+
+        <section id="functions">
+            <h2>2. JavaScript Functions</h2>
+            <p>Test Function Declaration, Expression, Arrow Function, Anonymous Function, and IIFE.</p>
+            <button onclick="runDeclaration()">Function Declaration</button>
+            <button onclick="runExpression()">Function Expression (GST)</button>
+            <button onclick="runArrow()">Arrow Function (Discount)</button>
+            <button id="anonBtn">Anonymous Function</button>
+            <button onclick="runIIFE()">Run IIFE</button>
+            <p id="funcOutput" class="output"></p>
+        </section>
+
+        <section id="events">
+            <h2>3. JavaScript Events</h2>
+            <p>Mouse, Keyboard, and Form event demonstrations.</p>
+            <button id="mouseBtn">Hover / Click / Double-Click Me</button>
+            <br><br>
+            <input type="text" id="keyInput" placeholder="Type any key here...">
+            <form id="demoForm">
+                <input type="text" id="custInput" placeholder="Enter name (focus/blur)">
+                <button type="submit">Submit Form</button>
+            </form>
+            <p id="eventOutput" class="output"></p>
+        </section>
+
+        <section id="triggers">
+            <h2>4. JavaScript Event Triggers & Handling</h2>
+            <button onclick="inlineMsg()">Inline Event</button>
+            <button id="propBtn">DOM Property Event</button>
+            <button id="listenerBtn">addEventListener Button</button>
+            <button onclick="removeDemoListener()">Remove Event Listener</button>
+            <button onclick="autoAddFirstItem()">Auto Add to Cart (click())</button>
+            <button onclick="generateCustomEvent()">Generate Custom Event</button>
+            <p id="triggerOutput" class="output"></p>
+        </section>
+
+        <section id="popups">
+            <h2>5. JavaScript Popup Boxes</h2>
+            <button onclick="showAlert()">Alert Box</button>
+            <button onclick="showConfirm()">Confirm Order</button>
+            <button onclick="showPrompt()">Enter Customer Name</button>
+            <p id="popupOutput" class="output"></p>
+        </section>
+
+        <section id="menu">
+            <h2>6. Food Menu & Shopping Cart</h2>
+            <input type="text" id="searchBox" placeholder="Search food item...">
+
+            <div class="menu-grid" id="menuContainer">
+                <div class="card" data-name="veg fried rice">
+                    <h3>Veg Fried Rice</h3>
+                    <p>₹80</p>
+                    <button class="add-btn" onclick="addToCart('Veg Fried Rice', 80)">Add to Cart</button>
+                </div>
+                <div class="card" data-name="chicken biryani">
+                    <h3>Chicken Biryani</h3>
+                    <p>₹150</p>
+                    <button class="add-btn" onclick="addToCart('Chicken Biryani', 150)">Add to Cart</button>
+                </div>
+                <div class="card" data-name="masala dosa">
+                    <h3>Masala Dosa</h3>
+                    <p>₹60</p>
+                    <button class="add-btn" onclick="addToCart('Masala Dosa', 60)">Add to Cart</button>
+                </div>
+                <div class="card" data-name="sandwich">
+                    <h3>Sandwich</h3>
+                    <p>₹50</p>
+                    <button class="add-btn" onclick="addToCart('Sandwich', 50)">Add to Cart</button>
+                </div>
+                <div class="card" data-name="fresh juice">
+                    <h3>Fresh Juice</h3>
+                    <p>₹40</p>
+                    <button class="add-btn" onclick="addToCart('Fresh Juice', 40)">Add to Cart</button>
+                </div>
+            </div>
+
+            <h3>Shopping Cart</h3>
+            <table id="cartTable">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cartBody"></tbody>
+            </table>
+
+            <div class="bill-box">
+                <p>Subtotal: ₹<span id="subtotal">0</span></p>
+                <p>GST (5%): ₹<span id="gst">0</span></p>
+                <p>Discount (10%): -₹<span id="discount">0</span></p>
+                <h3>Final Bill: ₹<span id="finalTotal">0</span></h3>
+                <button onclick="placeOrder()">Place Order</button>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
