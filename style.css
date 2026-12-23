@@ -102,13 +102,34 @@ input[type="search"] {
     border-color: #9ab8a9;
 }
 
-.food-image {
-    display: block;
+.food-image-box {
+    position: relative;
     width: 100%;
     height: 190px;
-    object-fit: cover;
     margin-bottom: 17px;
     background: #edf2ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.food-image-box::after {
+    content: "Add food image";
+    color: #7b8981;
+    font-size: 14px;
+}
+
+.food-image-box.has-image::after {
+    display: none;
+}
+
+.food-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .food-card h3,
