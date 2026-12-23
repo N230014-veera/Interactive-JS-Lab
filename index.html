@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>RGUKT Campus Canteen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGUKT Campus Canteen Ordering System</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
@@ -10,6 +11,7 @@
 
     <header id="home">
         <h1>RGUKT Campus Canteen</h1>
+        <p>WT Lab Task – 03: Interactive JavaScript Web Page</p>
         <nav>
             <a href="#home">Home</a> |
             <a href="#variables">Variables & Scope</a> |
@@ -22,95 +24,133 @@
     </header>
 
     <main>
+        <!-- Section 1: Home -->
+        <section id="welcome">
+            <h2>1. Home</h2>
+            <p id="welcomeText">Welcome to the Campus Canteen Ordering System! Explore food items, add them to your cart, calculate bills, apply discounts, and place orders.</p>
+            <p id="customerBanner" class="highlight"></p>
+        </section>
+
+        <!-- Section 2: JavaScript Variables & Scope -->
         <section id="variables">
-            <h2>1. JavaScript Variables & Scope</h2>
-            <p>Demonstrates <code>var</code>, <code>let</code>, <code>const</code> and Global, Function, Block, and Lexical scope.</p>
+            <h2>2. JavaScript Variables & Scope</h2>
+            <p>Demonstrates <code>var</code>, <code>let</code>, and <code>const</code>, along with Global, Function, Block, and Lexical scope.</p>
             <button onclick="exploreVariableScope()">Explore Variable Scope</button>
             <p id="varOutput" class="output"></p>
         </section>
 
+        <!-- Section 3: JavaScript Functions -->
         <section id="functions">
-            <h2>2. JavaScript Functions</h2>
-            <p>Test Function Declaration, Expression, Arrow Function, Anonymous Function, and IIFE.</p>
-            <button onclick="runDeclaration()">Function Declaration</button>
-            <button onclick="runExpression()">Function Expression (GST)</button>
-            <button onclick="runArrow()">Arrow Function (Discount)</button>
+            <h2>3. JavaScript Functions</h2>
+            <p>Demonstrates Function Declaration, Function Expression, Arrow Function, Anonymous Function, and IIFE.</p>
+            <button onclick="executeDeclaration()">Execute Function Declaration</button>
+            <button onclick="executeExpression()">Function Expression</button>
+            <button onclick="executeArrow()">Arrow Function</button>
             <button id="anonBtn">Anonymous Function</button>
-            <button onclick="runIIFE()">Run IIFE</button>
+            <button onclick="executeIIFE()">IIFE</button>
             <p id="funcOutput" class="output"></p>
         </section>
 
+        <!-- Section 4: JavaScript Events -->
         <section id="events">
-            <h2>3. JavaScript Events</h2>
-            <p>Mouse, Keyboard, and Form event demonstrations.</p>
-            <button id="mouseBtn">Hover / Click / Double-Click Me</button>
+            <h2>4. JavaScript Events</h2>
+            <p>Test Mouse, Keyboard, Form, and Window/Document events.</p>
+            <button id="mouseBtn">Test Mouse Events</button>
+            <button id="keyInfoBtn">Test Keyboard Events</button>
+            <button id="formInfoBtn">Test Form Events</button>
             <br><br>
-            <input type="text" id="keyInput" placeholder="Type any key here...">
-            <form id="demoForm">
-                <input type="text" id="custInput" placeholder="Enter name (focus/blur)">
+            <input type="text" id="keyInput" placeholder="Press any key here...">
+            <form id="demoOrderForm">
+                <input type="text" id="formNameInput" placeholder="Customer name (focus/blur)">
                 <button type="submit">Submit Form</button>
             </form>
             <p id="eventOutput" class="output"></p>
         </section>
 
+        <!-- Section 5: JavaScript Event Triggers & Handling -->
         <section id="triggers">
-            <h2>4. JavaScript Event Triggers & Handling</h2>
-            <button onclick="inlineMsg()">Inline Event</button>
-            <button id="propBtn">DOM Property Event</button>
-            <button id="listenerBtn">addEventListener Button</button>
-            <button onclick="removeDemoListener()">Remove Event Listener</button>
-            <button onclick="autoAddFirstItem()">Auto Add to Cart (click())</button>
-            <button onclick="generateCustomEvent()">Generate Custom Event</button>
+            <h2>5. JavaScript Event Triggers</h2>
+            <p>Demonstrates inline events, DOM properties, <code>addEventListener()</code>, <code>removeEventListener()</code>, <code>click()</code>, <code>dispatchEvent()</code>, and <code>CustomEvent</code>.</p>
+            <button onclick="inlineTrigger()">Inline Event</button>
+            <button id="domPropBtn">DOM Property Event</button>
+            <button id="triggerBtn">Trigger Event</button>
+            <button onclick="autoAddToCart()">Auto Add to Cart</button>
+            <button onclick="removeTriggerListener()">Remove Event Listener</button>
+            <button onclick="generateCustomOrderEvent()">Generate Custom Event</button>
             <p id="triggerOutput" class="output"></p>
         </section>
 
+        <!-- Section 6: JavaScript Popup Boxes -->
         <section id="popups">
-            <h2>5. JavaScript Popup Boxes</h2>
-            <button onclick="showAlert()">Alert Box</button>
-            <button onclick="showConfirm()">Confirm Order</button>
-            <button onclick="showPrompt()">Enter Customer Name</button>
+            <h2>6. JavaScript Popup Boxes</h2>
+            <p>Demonstrates <code>alert()</code>, <code>confirm()</code>, and <code>prompt()</code> dialog boxes.</p>
+            <button onclick="demoAlert()">Alert Box</button>
+            <button onclick="demoConfirm()">Confirm Order</button>
+            <button onclick="demoPrompt()">Enter Customer Name</button>
             <p id="popupOutput" class="output"></p>
         </section>
 
+        <!-- Section 7: Mini Application – Food Menu & Shopping Cart -->
         <section id="menu">
-            <h2>6. Food Menu & Shopping Cart</h2>
-            <input type="text" id="searchBox" placeholder="Search food item...">
+            <h2>7. Food Menu & Shopping Cart</h2>
 
-            <div class="menu-grid" id="menuContainer">
-                <div class="card" data-name="veg fried rice">
+            <div class="controls">
+                <input type="text" id="searchBox" placeholder="Search food items...">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="rice">Rice</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="snacks">Snacks</option>
+                    <option value="drinks">Drinks</option>
+                </select>
+            </div>
+
+            <div class="menu-grid" id="foodMenu">
+                <div class="card" data-name="veg fried rice" data-category="rice">
                     <h3>Veg Fried Rice</h3>
-                    <p>₹80</p>
-                    <button class="add-btn" onclick="addToCart('Veg Fried Rice', 80)">Add to Cart</button>
+                    <p>Category: Rice</p>
+                    <p><strong>₹80</strong></p>
+                    <button class="add-cart-btn" data-item="Veg Fried Rice" data-price="80">Add to Cart</button>
                 </div>
-                <div class="card" data-name="chicken biryani">
+
+                <div class="card" data-name="chicken biryani" data-category="rice">
                     <h3>Chicken Biryani</h3>
-                    <p>₹150</p>
-                    <button class="add-btn" onclick="addToCart('Chicken Biryani', 150)">Add to Cart</button>
+                    <p>Category: Rice</p>
+                    <p><strong>₹150</strong></p>
+                    <button class="add-cart-btn" data-item="Chicken Biryani" data-price="150">Add to Cart</button>
                 </div>
-                <div class="card" data-name="masala dosa">
+
+                <div class="card" data-name="masala dosa" data-category="breakfast">
                     <h3>Masala Dosa</h3>
-                    <p>₹60</p>
-                    <button class="add-btn" onclick="addToCart('Masala Dosa', 60)">Add to Cart</button>
+                    <p>Category: Breakfast</p>
+                    <p><strong>₹60</strong></p>
+                    <button class="add-cart-btn" data-item="Masala Dosa" data-price="60">Add to Cart</button>
                 </div>
-                <div class="card" data-name="sandwich">
+
+                <div class="card" data-name="sandwich" data-category="snacks">
                     <h3>Sandwich</h3>
-                    <p>₹50</p>
-                    <button class="add-btn" onclick="addToCart('Sandwich', 50)">Add to Cart</button>
+                    <p>Category: Snacks</p>
+                    <p><strong>₹50</strong></p>
+                    <button class="add-cart-btn" data-item="Sandwich" data-price="50">Add to Cart</button>
                 </div>
-                <div class="card" data-name="fresh juice">
+
+                <div class="card" data-name="fresh juice" data-category="drinks">
                     <h3>Fresh Juice</h3>
-                    <p>₹40</p>
-                    <button class="add-btn" onclick="addToCart('Fresh Juice', 40)">Add to Cart</button>
+                    <p>Category: Drinks</p>
+                    <p><strong>₹40</strong></p>
+                    <button class="add-cart-btn" data-item="Fresh Juice" data-price="40">Add to Cart</button>
                 </div>
             </div>
 
-            <h3>Shopping Cart</h3>
-            <table id="cartTable">
+            <h3>Shopping Cart (<span id="totalQty">0</span> items)</h3>
+            <p id="cartNotification" class="output">Cart is waiting for items...</p>
+
+            <table id="cart">
                 <thead>
                     <tr>
-                        <th>Item</th>
+                        <th>Item Name</th>
                         <th>Price</th>
-                        <th>Qty</th>
+                        <th>Quantity</th>
                         <th>Subtotal</th>
                         <th>Action</th>
                     </tr>
@@ -119,14 +159,16 @@
             </table>
 
             <div class="bill-box">
-                <p>Subtotal: ₹<span id="subtotal">0</span></p>
-                <p>GST (5%): ₹<span id="gst">0</span></p>
-                <p>Discount (10%): -₹<span id="discount">0</span></p>
-                <h3>Final Bill: ₹<span id="finalTotal">0</span></h3>
+                <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+                <p>GST (5%): ₹<span id="gst">0.00</span></p>
+                <p>Discount (10%): -₹<span id="discount">0.00</span></p>
+                <h3>Final Bill: ₹<span id="finalTotal">0.00</span></h3>
                 <button onclick="placeOrder()">Place Order</button>
             </div>
         </section>
     </main>
+
+    <button id="topBtn" onclick="window.scrollTo(0, 0)">Back to Top</button>
 
 </body>
 </html>
