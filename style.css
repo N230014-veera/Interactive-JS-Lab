@@ -60,21 +60,48 @@ input {
     min-height: 18px;
 }
 
+/* Arranges the food cards in clean, responsive rows with gaps */
 .menu-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 15px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 16px;
 }
 
+/* Keeps each card neatly contained */
 .card {
-    border: 1px solid #ccc;
-    padding: 10px;
-    width: 150px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
     text-align: center;
-    background: #fafafa;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
+/* Forces every image to fit inside its card cleanly without stretching */
+.food-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    margin: 6px 0 4px;
+    font-size: 1.1rem;
+}
+
+.card p {
+    margin: 0 0 10px;
+    font-weight: bold;
+    color: #333;
+}
 table {
     width: 100%;
     border-collapse: collapse;
