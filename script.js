@@ -115,3 +115,5 @@ if (typeof Typewriter !== "undefined" && typingElement) {
             clearProps: "transform,opacity"
         }
     );
+
+    
