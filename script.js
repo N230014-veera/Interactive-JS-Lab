@@ -178,3 +178,12 @@ function placeOrder() {
         console.log("Order cancelled");
     }
 }
+
+VanillaTilt.init(document.querySelectorAll(".card"), {
+    max: 25,        // max tilt rotation (degrees)
+    speed: 300,    // speed of the enter/exit transition
+    scale: 1.08,       // Zooms the card up by 8% on hover
+    perspective: 600,
+    glare: true,    // adds a subtle shine effect
+    "max-glare": 0.4
+});
