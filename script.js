@@ -108,7 +108,7 @@ if (typeof Typewriter !== "undefined" && typingElement) {
         {
             y: 0,
             opacity: 1,
-            duration: 1.0,      // How long each card takes to animate (1 second)
+            duration: 9.0,      // How long each card takes to animate (1 second)
             delay: 0.4,         // Wait 0.4s after reload before the 1st card starts
             stagger: 0.35,      // Gap between each card (0.35s = clearly one by one)
             ease: "power2.out",
